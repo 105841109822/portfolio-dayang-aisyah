@@ -1,0 +1,146 @@
+body {
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        @keyframes lanyardSwing {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        .animate-lanyard-swing {
+            transform-origin: top center;
+            animation: lanyardSwing 5.5s ease-in-out infinite;
+        }
+        .animate-lanyard-swing:hover {
+            animation-play-state: paused;
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        @keyframes marqueeLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes marqueeRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+        .animate-cert-left {
+            display: flex;
+            width: max-content;
+            animation: marqueeLeft 28s linear infinite;
+        }
+        .animate-cert-right {
+            display: flex;
+            width: max-content;
+            animation: marqueeRight 30s linear infinite;
+        }
+        .cert-marquee-wrapper:hover .animate-cert-left,
+        .cert-marquee-wrapper:hover .animate-cert-right {
+            animation-play-state: paused;
+        }
+        @keyframes trophyStarBurst {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0.4) rotate(0deg);
+            }
+            25% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot));
+            }
+        }
+        .animate-trophy-burst {
+            animation: trophyStarBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+/* Responsive and publication-safe overrides */
+html,
+body {
+    min-width: 320px;
+}
+
+img,
+canvas,
+video {
+    max-width: 100%;
+}
+
+@media (max-width: 640px) {
+    header > div {
+        min-height: 70px;
+        height: auto;
+        padding: 10px 54px 10px 12px;
+        justify-content: flex-start;
+    }
+
+    header nav {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 14px;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+
+    header nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    header nav a {
+        font-size: 11px;
+    }
+
+    header button[aria-label="Toggle theme"] {
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    section {
+        scroll-margin-top: 72px;
+    }
+
+    #portfolio [role="tablist"] {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .fixed.bottom-5.right-5 {
+        right: 12px;
+        bottom: 12px;
+        max-width: calc(100vw - 24px);
+    }
+}
+
+@media (max-width: 380px) {
+    header nav {
+        gap: 10px;
+    }
+
+    header nav a {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
