@@ -1050,7 +1050,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                     <div className="text-xs font-semibold mt-1">Projects</div>
                                 </div>
                                 <div className="p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/55 backdrop-blur-lg text-center">
-                                    <div className="font-display font-extrabold text-2xl sm:text-3xl text-violet-500">5</div>
+                                    <div className="font-display font-extrabold text-2xl sm:text-3xl text-violet-500">{CERTIFICATES.length}</div>
                                     <div className="text-xs font-semibold mt-1">Certificates</div>
                                 </div>
                                 <div className="p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/55 backdrop-blur-lg text-center">
@@ -1198,11 +1198,50 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 
                             {/* TAB 2: CERTIFICATES (GAMBAR BERSIH + JUDUL SINGKAT, BERGULIR KE KIRI & KE KANAN) */}
                             {activeTab === 'certificates' && (() => {
-                                const row1 = [...CERTIFICATES, ...CERTIFICATES];
-                                const row2 = [...CERTIFICATES.slice().reverse(), ...CERTIFICATES.slice().reverse()];
+                                const mtcnaCertificate = CERTIFICATES.find((cert) => cert.id === 'cert-mtcna');
+                                const otherCertificates = CERTIFICATES.filter((cert) => cert.id !== 'cert-mtcna');
+                                const row1 = [...otherCertificates, ...otherCertificates];
+                                const reversedCertificates = otherCertificates.slice().reverse();
+                                const row2 = [...reversedCertificates, ...reversedCertificates];
 
                                 return (
-                                    <div className="cert-marquee-wrapper relative overflow-hidden py-2 space-y-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+                                    <div className="space-y-6">
+                                        {mtcnaCertificate && (
+                                            <article className="group grid gap-5 lg:grid-cols-2 p-5 sm:p-6 rounded-2xl border border-violet-300/70 dark:border-violet-700/50 bg-white/80 dark:bg-slate-900/70 shadow-lg shadow-violet-950/10 transition-all duration-500 hover:-translate-y-1 hover:border-violet-500/70 hover:shadow-xl hover:shadow-violet-500/10">
+                                                <div className="flex flex-col justify-center">
+                                                    <span className="text-xs font-bold uppercase tracking-wider text-violet-500">
+                                                        Featured Certificate
+                                                    </span>
+                                                    <h3 className="font-display font-extrabold text-xl sm:text-2xl mt-2">
+                                                        {mtcnaCertificate.title}
+                                                    </h3>
+                                                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                                                        {mtcnaCertificate.issuer}
+                                                    </p>
+                                                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
+                                                        {mtcnaCertificate.details}
+                                                    </p>
+                                                    <a
+                                                        href={mtcnaCertificate.file}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="mt-5 inline-flex w-fit items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold transition-colors"
+                                                    >
+                                                        <ExternalLink className="w-4 h-4" />
+                                                        Open MTCNA Certificate PDF
+                                                    </a>
+                                                </div>
+                                                <div className="animate-lanyard-swing overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white">
+                                                    <iframe
+                                                        src={`${mtcnaCertificate.file}#view=FitH`}
+                                                        title="MTCNA certificate PDF preview"
+                                                        className="w-full h-72 sm:h-96 transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                                                    />
+                                                </div>
+                                            </article>
+                                        )}
+
+                                        <div className="cert-marquee-wrapper relative overflow-hidden py-2 space-y-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
                                         {/* Baris 1: Bergulir ke Kiri */}
                                         <div className="animate-cert-left gap-4">
                                             {row1.map((cert, index) => {
@@ -1297,6 +1336,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                             })}
                                         </div>
                                     </div>
+                                    </div>
                                 );
                             })()}
 
@@ -1331,9 +1371,9 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 
                                             // Posisi tersebar saat kursor menyentuh / diklik
                                             const scatterPositions = [
-                                                { x: -245, y: -12, rot: -5 },
-                                                { x: 0, y: 14, rot: 0 },
-                                                { x: 245, y: -12, rot: 5 }
+                                                { x: -218, y: -28, rot: -9 },
+                                                { x: 18, y: 76, rot: 5 },
+                                                { x: 224, y: -38, rot: 8 }
                                             ];
                                             const sp = scatterPositions[idx] || { x: 0, y: 0, rot: 0 };
 
@@ -1364,7 +1404,8 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                                         transform: achScattered
                                                             ? `translate(${sp.x}px, ${sp.y}px) rotate(${sp.rot}deg) scale(1)`
                                                             : `translate(${clusterX}px, ${clusterY}px) rotate(${clusterRotate}deg) scale(0.94)`,
-                                                        zIndex: achScattered ? 20 : total - idx
+                                                        zIndex: achScattered ? 20 : total - idx,
+                                                        transitionDelay: `${achScattered ? idx * 85 : (total - idx - 1) * 45}ms`
                                                     }}
                                                     className="absolute w-64 sm:w-72 h-72 flex items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]"
                                                 >
@@ -1518,11 +1559,11 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                         {TECH_STACK.map((skill, idx) => {
                                             // Posisi tersebar membentuk elips / orbit bebas saat disentuh / diklik
                                             const total = TECH_STACK.length;
-                                            const angle = (idx / total) * Math.PI * 2 - Math.PI / 2;
-                                            const ring = idx % 2 === 0 ? 1 : 0.72;
-                                            const scatterX = Math.cos(angle) * 210 * ring;
-                                            const scatterY = Math.sin(angle) * 115 * ring;
-                                            const scatterRotate = ((idx % 5) - 2) * 8;
+                                            const angle = idx * 2.399963229728653 - Math.PI / 2;
+                                            const scatterRadius = 0.58 + ((idx * 7) % 9) * 0.045;
+                                            const scatterX = Math.cos(angle) * 220 * scatterRadius;
+                                            const scatterY = Math.sin(angle) * 122 * scatterRadius;
+                                            const scatterRotate = ((idx * 13) % 25) - 12;
 
                                             // Posisi berkumpul bertumpuk di tengah saat kursor menjauh
                                             const clusterX = ((idx % 3) - 1) * 7;
@@ -1536,7 +1577,8 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                                         transform: techScattered
                                                             ? `translate(${scatterX}px, ${scatterY}px) rotate(${scatterRotate}deg) scale(1)`
                                                             : `translate(${clusterX}px, ${clusterY}px) rotate(${clusterRotate}deg) scale(0.92)`,
-                                                        zIndex: techScattered ? 20 : total - idx
+                                                        zIndex: techScattered ? 20 : total - idx,
+                                                        transitionDelay: `${techScattered ? idx * 45 : (total - idx - 1) * 30}ms`
                                                     }}
                                                     className="absolute flex flex-col items-center gap-1.5 transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-125"
                                                 >
