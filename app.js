@@ -61,39 +61,96 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 
         const CERTIFICATES = [
             {
-                id: 'cert-ieee',
-                title: 'IEEE International Conference Presenter',
-                issuer: 'IEEE Xplore Digital Library',
-                credentialId: 'IEEE-CONF-2024-881',
-                details: 'Official presenter certificate at an IEEE international conference for research publication in Artificial Intelligence & Computer Vision.'
+                id: 'cert-artificial-intelligence',
+                title: 'Introduction to Artificial Intelligence',
+                issuer: 'Laboratorium Informatika, Universitas Muhammadiyah Makassar',
+                image: './images/1796704794130-35f6a49d-d289-4bc6-ba36-e4d0287da38d_1.jpg',
+                details: 'Professional certificate covering foundational artificial intelligence topics, problem-solving, reasoning, machine learning basics, and AI model implementation.'
             },
             {
-                id: 'cert-sinta2',
-                title: 'SINTA 2 Accredited Journal Author',
-                issuer: 'Ministry of Education, Culture, Research, and Technology',
-                credentialId: 'SINTA2-JRN-2024-104',
-                details: 'National SINTA 2 accredited scientific publication covering intelligent algorithms and information system security.'
+                id: 'cert-database-systems',
+                title: 'Database Systems',
+                issuer: 'Laboratorium Informatika, Universitas Muhammadiyah Makassar',
+                image: './images/1796704794130-35f6a49d-d289-4bc6-ba36-e4d0287da38d_2.jpg',
+                details: 'Professional certificate introducing relational database concepts, data modeling, SQL queries, and basic database design and management.'
             },
             {
-                id: 'cert-persandian',
-                title: 'Cryptography & InfoSec Internship',
-                issuer: 'Diskominfo-SP South Sulawesi Province',
-                credentialId: 'KOMINFO-SS-2024-09',
-                details: 'Certificate of completion for internship at the Cryptography and Information Security Division, South Sulawesi Provincial Government.'
+                id: 'cert-algorithm-strategy',
+                title: 'Algorithm Strategy and Analysis',
+                issuer: 'Laboratorium Informatika, Universitas Muhammadiyah Makassar',
+                image: './images/1796704794130-35f6a49d-d289-4bc6-ba36-e4d0287da38d_3.jpg',
+                details: 'Professional certificate in designing, implementing, and analyzing algorithms using strategies to optimize computational problem-solving.'
             },
             {
-                id: 'cert-aslab',
-                title: 'AI & Algorithms Lab Assistant',
-                issuer: 'Informatics Department, Unismuh Makassar',
-                credentialId: 'ASLAB-IF-2023-42',
-                details: 'Certificate of service as a laboratory assistant for Artificial Intelligence, Data Structures, and Programming courses.'
+                id: 'cert-nestjs-docker',
+                title: 'Nest.js, Docker, and Advanced API Architectures',
+                issuer: 'Laboratorium Informatika, Universitas Muhammadiyah Makassar',
+                image: './images/1796704794130-35f6a49d-d289-4bc6-ba36-e4d0287da38d_4.jpg',
+                details: 'Professional certificate in building scalable web APIs using Nest.js and Docker, covering CRUD operations and containerized application deployment workflows.'
             },
             {
-                id: 'cert-cyber',
-                title: 'Fundamental Cyber Security & Network Defense',
-                issuer: 'Digital Talent Scholarship',
-                credentialId: 'DTS-CS-2024-519',
-                details: 'Intensive training in network security, web vulnerability assessment, and cyber threat mitigation.'
+                id: 'cert-command-line',
+                title: 'Basic Command Line',
+                issuer: 'Laboratorium Informatika, Universitas Muhammadiyah Makassar',
+                image: './images/1796704794130-35f6a49d-d289-4bc6-ba36-e4d0287da38d_5.jpg',
+                details: 'Professional certificate in terminal usage, including directory navigation, file management, and basic shell scripting.'
+            },
+            {
+                id: 'cert-data-structures',
+                title: 'Data Structures',
+                issuer: 'Laboratorium Informatika, Universitas Muhammadiyah Makassar',
+                image: './images/1796704794130-35f6a49d-d289-4bc6-ba36-e4d0287da38d_6.jpg',
+                details: 'Professional certificate covering implementation and analysis of core data structures for efficient computational problem-solving.'
+            },
+            {
+                id: 'cert-mikrotik-networking',
+                title: 'MikroTik Networking and IP Mastery Lab',
+                issuer: 'Laboratorium Informatika, Universitas Muhammadiyah Makassar',
+                image: './images/1796704794130-35f6a49d-d289-4bc6-ba36-e4d0287da38d_7.jpg',
+                details: 'Professional certificate in MikroTik router configuration, networking fundamentals, and IP management through hands-on labs.'
+            },
+            {
+                id: 'cert-nextjs',
+                title: 'Next.js Essentials and Advanced Web Development',
+                issuer: 'Laboratorium Informatika, Universitas Muhammadiyah Makassar',
+                image: './images/1796704794130-35f6a49d-d289-4bc6-ba36-e4d0287da38d_8.jpg',
+                details: 'Professional certificate covering foundational and advanced techniques for building high-performance, server-rendered web applications with Next.js.'
+            },
+            {
+                id: 'cert-mobile-computing',
+                title: 'Mobile Computing Applications',
+                issuer: 'Laboratorium Informatika, Universitas Muhammadiyah Makassar',
+                image: './images/1796704794130-35f6a49d-d289-4bc6-ba36-e4d0287da38d_9.jpg',
+                details: 'Professional certificate in building real-time mobile applications with React Native and Expo.'
+            },
+            {
+                id: 'cert-cloud-computing',
+                title: 'Cloud Computing and Web Server Operations',
+                issuer: 'Laboratorium Informatika, Universitas Muhammadiyah Makassar',
+                image: './images/1796704794130-35f6a49d-d289-4bc6-ba36-e4d0287da38d_10.jpg',
+                details: 'Professional certificate covering virtual server setup, NGINX configuration, and traffic distribution using load balancing techniques.'
+            },
+            {
+                id: 'cert-python-multimedia',
+                title: 'Python for Multimedia Programming',
+                issuer: 'Laboratorium Informatika, Universitas Muhammadiyah Makassar',
+                image: './images/1796704794130-35f6a49d-d289-4bc6-ba36-e4d0287da38d_11.jpg',
+                details: 'Professional certificate in developing interactive visual media and image manipulation tools with Python.'
+            },
+            {
+                id: 'cert-mtcna',
+                title: 'MikroTik Certified Network Associate (MTCNA)',
+                issuer: 'MikroTik',
+                file: './images/MTCNA SERTIFIKAT.pdf',
+                formatLabel: 'MTCNA PDF CERTIFICATE',
+                details: 'MTCNA certificate document.'
+            },
+            {
+                id: 'cert-icic-2026',
+                title: 'ICIC 2026 Certificate of Appreciation',
+                issuer: 'ICIC-APTIKOM, Universitas Atma Jaya Yogyakarta, and IEEE Indonesia Section',
+                image: './images/Sertifikat_ICIC2026-11329144.png',
+                details: 'Certificate of appreciation for presenting the paper “A SHAP-Weighted Explainable Machine Learning Framework for Occupational Vulnerability Assessment under AI-Driven Automation” at the Eleventh International Conference on Informatics and Computing (ICIC), 8–9 October 2026.'
             }
         ];
 
@@ -1150,6 +1207,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                         <div className="animate-cert-left gap-4">
                                             {row1.map((cert, index) => {
                                                 const uploaded = certPhotos[cert.id];
+                                                const certImage = uploaded || cert.image;
                                                 return (
                                                     <div
                                                         key={`r1-${cert.id}-${index}`}
@@ -1157,17 +1215,17 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                                         className="group relative w-64 sm:w-72 shrink-0 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/55 backdrop-blur-lg overflow-hidden cursor-pointer hover:border-violet-500/60 transition-all"
                                                     >
                                                         <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-slate-900/60 flex items-center justify-center">
-                                                            {uploaded ? (
+                                                            {certImage ? (
                                                                 <img
-                                                                    src={uploaded}
+                                                                    src={certImage}
                                                                     alt={cert.title}
-                                                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                                                    className="w-full h-full object-contain bg-white group-hover:scale-105 transition-transform duration-500"
                                                                 />
                                                             ) : (
                                                                 <div className="w-full h-full bg-gradient-to-br from-violet-600/20 via-slate-900/80 to-indigo-600/20 flex flex-col items-center justify-center p-4 text-center">
                                                                     <Award className="w-8 h-8 text-violet-400/80 mb-1.5" />
                                                                     <span className="text-[10px] font-mono tracking-wider text-slate-400">
-                                                                        {cert.credentialId}
+                                                                        {cert.formatLabel || cert.issuer}
                                                                     </span>
                                                                 </div>
                                                             )}
@@ -1196,6 +1254,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                         <div className="animate-cert-right gap-4">
                                             {row2.map((cert, index) => {
                                                 const uploaded = certPhotos[cert.id];
+                                                const certImage = uploaded || cert.image;
                                                 return (
                                                     <div
                                                         key={`r2-${cert.id}-${index}`}
@@ -1203,17 +1262,17 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                                         className="group relative w-64 sm:w-72 shrink-0 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/55 backdrop-blur-lg overflow-hidden cursor-pointer hover:border-violet-500/60 transition-all"
                                                     >
                                                         <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-slate-900/60 flex items-center justify-center">
-                                                            {uploaded ? (
+                                                            {certImage ? (
                                                                 <img
-                                                                    src={uploaded}
+                                                                    src={certImage}
                                                                     alt={cert.title}
-                                                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                                                    className="w-full h-full object-contain bg-white group-hover:scale-105 transition-transform duration-500"
                                                                 />
                                                             ) : (
                                                                 <div className="w-full h-full bg-gradient-to-br from-fuchsia-600/20 via-slate-900/80 to-violet-600/20 flex flex-col items-center justify-center p-4 text-center">
                                                                     <Award className="w-8 h-8 text-purple-400/80 mb-1.5" />
                                                                     <span className="text-[10px] font-mono tracking-wider text-slate-400">
-                                                                        {cert.credentialId}
+                                                                        {cert.formatLabel || cert.issuer}
                                                                     </span>
                                                                 </div>
                                                             )}
@@ -1643,14 +1702,24 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                     {selectedCert.details}
                                 </p>
 
-                                {certPhotos[selectedCert.id] ? (
+                                {certPhotos[selectedCert.id] || selectedCert.image ? (
                                     <div className="mt-4 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 max-h-56">
                                         <img
-                                            src={certPhotos[selectedCert.id]}
+                                            src={certPhotos[selectedCert.id] || selectedCert.image}
                                             alt={selectedCert.title}
                                             className="w-full h-full object-contain bg-slate-950"
                                         />
                                     </div>
+                                ) : selectedCert.file ? (
+                                    <a
+                                        href={selectedCert.file}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="mt-4 flex items-center justify-center gap-2 p-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-sm font-semibold text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-slate-800"
+                                    >
+                                        <ExternalLink className="w-4 h-4" />
+                                        Open MTCNA Certificate PDF
+                                    </a>
                                 ) : (
                                     <div className="mt-4 p-6 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center">
                                         <ImageIcon className="w-6 h-6 mx-auto text-slate-400 mb-1" />
