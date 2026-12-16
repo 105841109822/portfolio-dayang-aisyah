@@ -745,6 +745,17 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                     twinkle: Math.random() * 0.02 + 0.005
                 }));
 
+                const bubbles = Array.from({ length: 18 }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 8 + 4,
+                    rise: Math.random() * 0.22 + 0.08,
+                    drift: (Math.random() - 0.5) * 0.12,
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: Math.random() * 0.22 + 0.14
+                }));
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
                 const shootingStars = [];
                 const spawnShootingStar = () => {
                     shootingStars.push({
@@ -780,6 +791,46 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                         ctx.fillStyle = darkMode
                             ? `rgba(216, 180, 254, ${s.alpha})`
                             : `rgba(124, 58, 237, ${s.alpha * 0.35})`;
+                        ctx.fill();
+                    }
+
+                    // Gelembung ungu transparan yang bergerak perlahan di seluruh halaman
+                    for (const bubble of bubbles) {
+                        if (!prefersReducedMotion) {
+                            bubble.y -= bubble.rise;
+                            bubble.phase += 0.012;
+                            bubble.x += bubble.drift + Math.sin(bubble.phase) * 0.08;
+
+                            if (bubble.y < -bubble.r) {
+                                bubble.y = height + bubble.r;
+                                bubble.x = Math.random() * width;
+                            }
+                            if (bubble.x < -bubble.r) bubble.x = width + bubble.r;
+                            if (bubble.x > width + bubble.r) bubble.x = -bubble.r;
+                        }
+
+                        const opacity = darkMode ? bubble.alpha : bubble.alpha * 0.65;
+                        ctx.beginPath();
+                        ctx.arc(bubble.x, bubble.y, bubble.r, 0, Math.PI * 2);
+                        ctx.fillStyle = darkMode
+                            ? `rgba(139, 92, 246, ${opacity * 0.12})`
+                            : `rgba(124, 58, 237, ${opacity * 0.08})`;
+                        ctx.fill();
+                        ctx.strokeStyle = darkMode
+                            ? `rgba(196, 181, 253, ${opacity * 0.7})`
+                            : `rgba(124, 58, 237, ${opacity * 0.55})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.arc(
+                            bubble.x - bubble.r * 0.3,
+                            bubble.y - bubble.r * 0.32,
+                            bubble.r * 0.16,
+                            0,
+                            Math.PI * 2
+                        );
+                        ctx.fillStyle = `rgba(255, 255, 255, ${opacity * 0.7})`;
                         ctx.fill();
                     }
 
