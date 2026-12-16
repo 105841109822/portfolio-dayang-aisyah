@@ -728,6 +728,35 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                 }
             }, [darkMode]);
 
+            useEffect(() => {
+                const revealElements = document.querySelectorAll('[data-scroll-reveal]');
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+                    revealElements.forEach((element) => element.classList.add('is-visible'));
+                    return;
+                }
+
+                const observer = new IntersectionObserver((entries, currentObserver) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            currentObserver.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12,
+                    rootMargin: '0px 0px -32px 0px'
+                });
+
+                revealElements.forEach((element, index) => {
+                    element.style.setProperty('--scroll-reveal-delay', `${(index % 5) * 55}ms`);
+                    observer.observe(element);
+                });
+
+                return () => observer.disconnect();
+            }, [activeTab]);
+
             // Latar Belakang Langit Bintang & Bintang Jatuh (Canvas)
             useEffect(() => {
                 const canvas = canvasRef.current;
@@ -988,7 +1017,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                     {/* 1. HERO SECTION                                               */}
                     {/* ============================================================= */}
                     <section id="home" className="relative z-10 py-14 sm:py-20">
-                        <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <div data-scroll-reveal className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                             <div className="lg:col-span-7 text-center lg:text-left space-y-5">
                                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-500 dark:text-violet-300 text-xs font-semibold">
                                     <Sparkles className="w-3.5 h-3.5" />
@@ -1020,7 +1049,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                     {/* 2. ABOUT ME (FOTO BERDIRI 3D TANPA KOLOM KOTAK + KIRI & KANAN) */}
                     {/* ============================================================= */}
                     <section id="about" className="relative z-10 py-16 border-t border-slate-200/70 dark:border-slate-800/70">
-                        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+                        <div data-scroll-reveal className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
                             <div className="text-center max-w-xl mx-auto">
                                 <span className="text-xs font-bold uppercase tracking-wider text-violet-500">
                                     About Me
@@ -1116,7 +1145,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                     {/* 3. PORTFOLIO SECTION (4 TABS: PROJECTS, CERTIFICATES, ACHIEVEMENTS, TECH STACK) */}
                     {/* ============================================================= */}
                     <section id="portfolio" className="relative z-10 py-16 border-t border-slate-200/70 dark:border-slate-800/70">
-                        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+                        <div data-scroll-reveal className="max-w-5xl mx-auto px-4 sm:px-6">
                             <div className="text-center max-w-xl mx-auto mb-8">
                                 <span className="text-xs font-bold uppercase tracking-wider text-violet-500">
                                     Portfolio Showcase
@@ -1163,6 +1192,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                         return (
                                             <div
                                                 key={project.id}
+                                                data-scroll-reveal
                                                 className="group/card p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/55 backdrop-blur-lg flex flex-col justify-between transition-all duration-500 hover:border-violet-500/60 hover:shadow-xl hover:shadow-violet-500/10"
                                             >
                                                 <div>
@@ -1258,7 +1288,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                 return (
                                     <div className="space-y-6">
                                         {mtcnaCertificate && (
-                                            <article className="group grid gap-5 lg:grid-cols-2 p-5 sm:p-6 rounded-2xl border border-violet-300/70 dark:border-violet-700/50 bg-white/80 dark:bg-slate-900/70 shadow-lg shadow-violet-950/10 transition-all duration-500 hover:-translate-y-1 hover:border-violet-500/70 hover:shadow-xl hover:shadow-violet-500/10">
+                                            <article data-scroll-reveal className="group grid gap-5 lg:grid-cols-2 p-5 sm:p-6 rounded-2xl border border-violet-300/70 dark:border-violet-700/50 bg-white/80 dark:bg-slate-900/70 shadow-lg shadow-violet-950/10 transition-all duration-500 hover:-translate-y-1 hover:border-violet-500/70 hover:shadow-xl hover:shadow-violet-500/10">
                                                 <div className="flex flex-col justify-center">
                                                     <span className="text-xs font-bold uppercase tracking-wider text-violet-500">
                                                         Featured Certificate
@@ -1292,7 +1322,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                                             </article>
                                         )}
 
-                                        <div className="cert-marquee-wrapper relative overflow-hidden py-2 space-y-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+                                        <div data-scroll-reveal className="cert-marquee-wrapper relative overflow-hidden py-2 space-y-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
                                         {/* Baris 1: Bergulir ke Kiri */}
                                         <div className="animate-cert-left gap-4">
                                             {row1.map((cert, index) => {
@@ -1393,7 +1423,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 
                             {/* TAB 3: ACHIEVEMENTS (BENTUK PIALA SVG DENGAN TULISAN DI DALAMNYA, TERHAMBUR SAAT DISENTUH/KLIK & MENYATU SAAT MENJAUH) */}
                             {activeTab === 'achievements' && (
-                                <div className="flex flex-col items-center justify-center py-4">
+                                <div data-scroll-reveal className="flex flex-col items-center justify-center py-4">
                                     <div
                                         onMouseEnter={() => setAchScattered(true)}
                                         onMouseLeave={() => setAchScattered(false)}
@@ -1584,7 +1614,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 
                             {/* TAB 4: TECH STACK (LOGO SAJA, TERHAMBUR SAAT KURSOR MENYENTUH / KLIK & BERKUMPUL SAAT KURSOR MENJAUH) */}
                             {activeTab === 'techstack' && (
-                                <div className="flex flex-col items-center justify-center py-4">
+                                <div data-scroll-reveal className="flex flex-col items-center justify-center py-4">
                                     <div
                                         onMouseEnter={() => setTechScattered(true)}
                                         onMouseLeave={() => setTechScattered(false)}
@@ -1664,7 +1694,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
                     {/* 4. CONTACT & FOOTER                                           */}
                     {/* ============================================================= */}
                     <section id="contact" className="relative z-10 py-16 border-t border-slate-200/70 dark:border-slate-800/70">
-                        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+                        <div data-scroll-reveal className="max-w-5xl mx-auto px-4 sm:px-6">
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                                 <div className="md:col-span-5 space-y-4">
                                     <span className="text-xs font-bold uppercase tracking-wider text-violet-500">
