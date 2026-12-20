@@ -1,21 +1,15 @@
-# Dayang Aisyah Portfolio
+# Portofolio Dayang Aisyah
 
-Portfolio statis berbasis HTML, Tailwind CSS CDN, React (via ES modules), dan Babel Standalone.
+Portofolio publik berbasis React, TypeScript dan Vite. Bagian pendidikan, pengalaman, proyek, publikasi serta teknologi ada di src/main.tsx, src/data.ts dan src/Logos.tsx. Lima belas kartu sertifikat di src/Gallery.tsx bergerak otomatis. Pengaturan ?motion=off mengurangi animasi.
 
-## Menjalankan lokal
+## Menjalankan proyek
 
-Buka terminal pada folder ini, lalu jalankan:
+Gunakan Node.js 22.12 atau lebih baru. Jalankan npm ci lalu npm run dev. Untuk menguji hasil produksi, jalankan npm run build dan npm run preview.
 
-```bash
-python3 -m http.server 8080
-```
+## Hosting
 
-Kunjungi `http://localhost:8080/`.
+Vercel membangun proyek dari direktori utama dengan npm run build dan menyajikan folder dist. Untuk hosting statis lain, unggah isi dist ke direktori utama situs.
 
-## Publikasi
+## Aset
 
-- **GitHub Pages:** gunakan `index.html` sebagai entry point dan aktifkan Pages dari branch/repository.
-- **Netlify / Vercel:** deploy folder ini sebagai static site tanpa build command.
-- **Hosting biasa:** unggah `index.html`, `styles.css`, `app.js`, dan `PORTOFOLIO.HTML` ke root website.
-
-Catatan: unggahan foto di browser bersifat lokal dan tidak disimpan ke server. Untuk menyimpan konten permanen, tambahkan penyimpanan backend atau komit aset gambar ke repository.
+Versi publik tidak menyertakan dokumen pribadi, gambar sertifikat atau kontak. Hindari menambahkan berkas asli ke repositori publik. Inter Latin dari Fontsource menggunakan SIL OFL (src/LICENSE). Logo teknologi dari SVG Logos melalui Iconify. Ikon antarmuka dari Lucide. Logo institusi berasal dari Universitas Muhammadiyah Makassar, SMKN 1 Dompu dan SMPN 1 Pajo. Lagu 33x oleh Perunggu menggunakan pemutar Spotify.
